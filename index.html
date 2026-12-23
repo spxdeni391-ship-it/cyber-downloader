@@ -1,0 +1,77 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Downloader</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#080d18;
+  color:white;
+  font-family:Arial;
+  padding:25px;
+}
+.container {
+  max-width:420px;
+  margin:70px auto;
+  text-align:center;
+}
+h1 {color:#00d9ff}
+p {color:#aab5c8}
+input {
+  width:100%;
+  padding:16px;
+  border:1px solid #26364c;
+  border-radius:10px;
+  background:#172235;
+  color:white;
+  margin:20px 0;
+}
+button {
+  width:100%;
+  padding:16px;
+  background:#00bce8;
+  color:#00111a;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+}
+#result {margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>CYBER DOWNLOADER</h1>
+  <p>TikTok Video Downloader</p>
+
+  <input id="link"
+  placeholder="Tempel link TikTok di sini">
+
+  <button onclick="checkLink()">
+  PROSES LINK
+  </button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function checkLink() {
+  const link = document.getElementById("link").value.trim();
+  const result = document.getElementById("result");
+
+  if (!/^https?:\/\/(www\.|vm\.|vt\.)?tiktok\.com\//i.test(link)) {
+    result.textContent = "Masukkan link TikTok yang valid.";
+    return;
+  }
+
+  result.textContent =
+    "Link berhasil diperiksa. Gunakan opsi unduh resmi jika tersedia.";
+}
+</script>
+</body>
+</html>
+

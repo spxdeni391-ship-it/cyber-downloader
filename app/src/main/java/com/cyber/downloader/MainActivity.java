@@ -77,4 +77,24 @@ public class MainActivity extends Activity {
                 request.setMimeType("video/mp4");
                 request.addRequestHeader("User-Agent", userAgent);
                 request.setTitle("Cyber Downloader");
-                request.setDescription("Downloading video
+                request.setDescription("Downloading video");
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "cyber_" + System.currentTimeMillis() + ".mp4");
+                DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                dm.enqueue(request);
+                Toast.makeText(this, "Download dimulai...", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Gagal download", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        webView.loadUrl("file:///android_asset/index.html");
+        setContentView(webView);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView.canGoBack()) webView.goBack();
+        else super.onBackPressed();
+    }
+}

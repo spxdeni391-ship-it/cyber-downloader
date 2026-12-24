@@ -6,9 +6,9 @@
 
     <application
         android:allowBackup="true"
-        android:label="@string/app_name"
+        android:label="Cyber Downloader"
         android:supportsRtl="true"
-        android:theme="@style/Theme.CyberDownloader">
+        android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"
             android:exported="true">
